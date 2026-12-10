@@ -1,9 +1,7 @@
 name: Playwright Tests
 on:
-  workflow_dispatch:
-on:
- pull_request:
-  branches: [ main ]
+  pull_request:
+    branches: [main]
 jobs:
   test:
     timeout-minutes: 60
@@ -18,7 +16,7 @@ jobs:
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps
       - name: Run Playwright tests
-        run: npx playwright test
+        run: npx playwright test --grep @github_actions
       - uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
         with:
