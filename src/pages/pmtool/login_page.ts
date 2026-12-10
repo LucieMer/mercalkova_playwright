@@ -12,6 +12,7 @@ export class LoginPage {
   private readonly loginButton: Locator;
   private readonly passwordForgottenButton: Locator;
   private readonly pageHeader: Locator;
+  readonly loginFormBox: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -20,6 +21,7 @@ export class LoginPage {
     this.loginButton = page.locator('[type="submit"]');
     this.passwordForgottenButton = page.locator("#forget_password");
     this.pageHeader = page.locator("h3.form-title");
+    this.loginFormBox = page.locator(".content-login");
   }
 
   // Při vytváření metod doporučím přístup začít s atomickými (malými) metodami s jedním krokem a pak vytvářet sdružující metody
@@ -70,6 +72,13 @@ export class LoginPage {
       );
     });
 
+    return this;
+  }
+
+  async emptyLoginFormVisualCheck(): Promise<this> {
+    await expect(this.page).toHaveScreenshot("empty_login_page.png", {
+      fullPage: true,
+    });
     return this;
   }
 }
